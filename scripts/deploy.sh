@@ -205,6 +205,12 @@ if [ "$CMD" = "build" ]; then
         export DEER_FLOW_DOCKER_SOCKET="/var/run/docker.sock"
     fi
 
+    # Use domestic apt mirror for restricted networks
+    export APT_MIRROR="mirrors.ustc.edu.cn"
+
+    # Clear proxy env vars for Docker build to prevent proxy from intercepting apt GPG files
+    unset http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY
+
     "${COMPOSE_CMD[@]}" build
 
     echo ""
@@ -239,6 +245,8 @@ case "$RUNTIME_MODE" in
         services="frontend gateway nginx"
         ;;
     standard)
+        export LANGGRAPH_UPSTREAM=langgraph:2024
+        export LANGGRAPH_REWRITE=/
         services="frontend gateway langgraph nginx"
         ;;
 esac
@@ -251,6 +259,12 @@ fi
 
 if [ -z "$DEER_FLOW_DOCKER_SOCKET" ]; then
     export DEER_FLOW_DOCKER_SOCKET="/var/run/docker.sock"
+fi
+
+# ── APT_MIRROR (for restricted networks) ──────────────────────────────────────
+
+if [ -z "$APT_MIRROR" ]; then
+    export APT_MIRROR="mirrors.ustc.edu.cn"
 fi
 
 if [ "$sandbox_mode" != "local" ]; then
