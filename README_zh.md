@@ -412,6 +412,37 @@ Skills 采用按需渐进加载，不会一次性把所有内容都塞进上下�
 
 Tools 也是同样的思路。DeerFlow 自带一组核心工具：网页搜索、网页抓取、文件操作、bash 执行；同时也支持通过 MCP Server 和 Python 函数扩展自定义工具。你可以替换任何一项，也可以继续往里加。
 
+**网页搜索工具**：DeerFlow 默认使用 DuckDuckGo（无需 API key），你也可以切换到其他搜索服务：
+- **Tavily**：需配置 `TAVILY_API_KEY`
+- **腾讯 TMS SearchPro**：需配置 `TENCENT_SECRET_ID` 和 `TENCENT_SECRET_KEY`（国内访问更稳定）
+- **InfoQuest**、**Exa**、**Firecrawl** 等
+
+在 `config.yaml` 中切换搜索工具，例如启用腾讯搜索：
+
+```yaml
+tools:
+  - name: web_search
+    group: web
+    use: deerflow.community.tencent_search.tools:web_search_tool
+    max_results: 10
+    mode: 0  # 0=自然搜索，1=垂直搜索，2=混合搜索
+    secret_id: $TENCENT_SECRET_ID
+    secret_key: $TENCENT_SECRET_KEY
+```
+
+然后在 `.env` 中设置对应的凭证：
+
+```bash
+TENCENT_SECRET_ID=your_secret_id
+TENCENT_SECRET_KEY=your_secret_key
+```
+
+安装依赖：
+
+```bash
+cd backend && uv pip install tencentcloud-sdk-python-tms
+```
+
 Gateway 生成后续建议时，现在会先把普通字符串输出和 block/list 风格的富文本内容统一归一化，再去解析 JSON 数组响应，因此不同 provider 的内容包装方式不会再悄悄把建议吞掉。
 
 ```text

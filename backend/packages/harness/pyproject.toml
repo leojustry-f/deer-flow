@@ -38,6 +38,7 @@ dependencies = [
 [project.optional-dependencies]
 ollama = ["langchain-ollama>=0.3.0"]
 pymupdf = ["pymupdf4llm>=0.0.17"]
+tencent = ["tencentcloud-sdk-python-tms>=3.0.1257"]
 
 [build-system]
 requires = ["hatchling"]

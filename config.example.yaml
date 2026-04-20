@@ -356,6 +356,16 @@ tools:
   #   max_results: 5
   #   # api_key: $TAVILY_API_KEY  # Set if needed
 
+  # Web search tool (uses Tencent TMS SearchPro API)
+  # Install: pip install tencentcloud-sdk-python-tms
+  # - name: web_search
+  #   group: web
+  #   use: deerflow.community.tencent_search.tools:web_search_tool
+  #   max_results: 10
+  #   mode: 0  # 0=natural, 1=vertical, 2=hybrid
+  #   secret_id: $TENCENT_SECRET_ID
+  #   secret_key: $TENCENT_SECRET_KEY
+
   # Web search tool (uses InfoQuest, requires InfoQuest API key)
   # - name: web_search
   #   group: web

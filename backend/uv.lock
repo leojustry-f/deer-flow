@@ -755,6 +755,9 @@ ollama = [
 pymupdf = [
     { name = "pymupdf4llm" },
 ]
+tencent = [
+    { name = "tencentcloud-sdk-python-tms" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -788,9 +791,10 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "readabilipy", specifier = ">=0.3.0" },
     { name = "tavily-python", specifier = ">=0.7.17" },
+    { name = "tencentcloud-sdk-python-tms", marker = "extra == 'tencent'", specifier = ">=3.0.1257" },
     { name = "tiktoken", specifier = ">=0.8.0" },
 ]
-provides-extras = ["ollama", "pymupdf"]
+provides-extras = ["ollama", "pymupdf", "tencent"]
 
 [[package]]
 name = "defusedxml"
@@ -3687,6 +3691,30 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/0a/d4/2b0cd0fe285e14b36db076e78c93766ff1d529d70408bd1d2a5a84f1d929/tenacity-9.1.2.tar.gz", hash = "sha256:1169d376c297e7de388d18b4481760d478b0e99a777cad3a9c86e556f4b697cb", size = 48036, upload-time = "2025-04-02T08:25:09.966Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e5/30/643397144bfbfec6f6ef821f36f33e57d35946c44a2352d3c9f0ae847619/tenacity-9.1.2-py3-none-any.whl", hash = "sha256:f77bf36710d8b73a50b2dd155c97b870017ad21afe6ab300326b0371b3b05138", size = 28248, upload-time = "2025-04-02T08:25:07.678Z" },
+]
+
+[[package]]
+name = "tencentcloud-sdk-python-common"
+version = "3.1.81"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f6/43/a0f5f4b19dd288afacab387d43da3c2345f72ecd1f77acfb901e24a29285/tencentcloud_sdk_python_common-3.1.81.tar.gz", hash = "sha256:7a1b7da2068d648065904e946ab3dfe99076c1f4aab474a8ace796535b3f6301", size = 22649, upload-time = "2026-04-19T20:06:39.828Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3c/1d/f9ddd83f304b130ee3baf3c191344064e584e957597dd2664725e8eb1382/tencentcloud_sdk_python_common-3.1.81-py2.py3-none-any.whl", hash = "sha256:146c6f2bad05b0c100d1bc5de5df314d6428b58154efbac3b0fa56112aeb13ca", size = 34264, upload-time = "2026-04-19T20:06:37.253Z" },
+]
+
+[[package]]
+name = "tencentcloud-sdk-python-tms"
+version = "3.1.10"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "tencentcloud-sdk-python-common" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/32/92/347b3112a632b4b7555fb4dd34fdee06d1815a7e1eae366e6bc1d9bc334c/tencentcloud_sdk_python_tms-3.1.10.tar.gz", hash = "sha256:d00e4be66a878e86ef15371e605b2481835b44f2163e73c967b07a0e57da4d77", size = 24813, upload-time = "2025-12-09T21:08:46.525Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/76/49/3a0d55067ef8799faf604d5a0334ef5f9fbbf7833db55d07adf70706d991/tencentcloud_sdk_python_tms-3.1.10-py2.py3-none-any.whl", hash = "sha256:74fef486fefb540b7a759748415fc301bb5c6460ddf8ed3a9b5e90c76b9f6c5a", size = 30862, upload-time = "2025-12-09T21:08:44.542Z" },
 ]
 
 [[package]]
